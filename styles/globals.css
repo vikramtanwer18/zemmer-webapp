@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* Dark theme: set data-theme="dark" on <html> (see components/layout/theme-toggle.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Zemmer design tokens (CLAUDE.md §5). Tailwind's default colours, radii, shadows and
+ * text sizes are reset so only these tokens exist. Add a token here only after §5 changes.
+ */
+@theme {
+  --color-*: initial;
+  --color-concrete: #e8eaed;
+  --color-paper: #ffffff;
+  --color-rubber: #16181d;
+  --color-ink: #14181f;
+  --color-graphite: #4a5160;
+  --color-steel: #c9ced6;
+  --color-fog: #a7aebb;
+  --color-plate-blue: #204289;
+  --color-plate-red: #d7262e;
+  --color-plate-yellow: #f2c230;
+  --color-plate-green: #17793f;
+  --color-pulse: #00a89d;
+  --color-pulse-ink: #00756d;
+  /* Fixed colours that don't change with the theme: text on plate fills. */
+  --color-white: #ffffff;
+  --color-ink-fixed: #14181f;
+  /* Link and focus blue: plate blue on light, a lighter blue on dark. */
+  --color-link: #204289;
+  /* Soft blue tint for badges and icon chips. */
+  --color-tint: #e3e9f6;
+
+  --font-*: initial;
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+
+  /* Fluid type scale: min at 360 px, max at 1440 px. */
+  --text-*: initial;
+  --text-display: clamp(3.5rem, 2.3333rem + 5.1852vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.01em;
+  --text-h1: clamp(2.75rem, 2rem + 3.3333vw, 5rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(2rem, 1.5rem + 2.2222vw, 3.5rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.5556vw, 1.75rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-body: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.3;
+
+  --radius-*: initial;
+  --radius-control: 4px;
+  --radius-panel: 10px;
+  /* Drawn phone frames only (CLAUDE.md §5.3). */
+  --radius-device: 36px;
+  --radius-device-inner: 26px;
+
+  --shadow-*: initial;
+  --shadow-float: 0 1px 0 #c9ced6, 0 12px 32px -12px rgba(20, 24, 31, 0.28);
+
+  --ease-zm: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --container-content: 77.5rem;
+  --container-prose: 68ch;
+}
+
+/*
+ * Dark theme (CLAUDE.md §5.1): the same tokens, re-pointed. Concrete becomes the night floor,
+ * paper the raised surface, ink the light text. Plate colours stay the same.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-concrete: #0f1217;
+  --color-paper: #171b22;
+  --color-rubber: #0b0e12;
+  --color-ink: #e9ecf1;
+  --color-graphite: #a3abb9;
+  --color-steel: #2a303a;
+  --color-fog: #a7aebb;
+  --color-pulse-ink: #3cc9be;
+  --color-link: #8ea8f0;
+  --color-tint: #1b2440;
+  --shadow-float: 0 1px 0 #2a303a, 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* Theme switches fade the page colours briefly; never under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-switching,
+  :root.theme-switching * {
+    transition:
+      background-color 200ms var(--ease-zm),
+      border-color 200ms var(--ease-zm),
+      color 200ms var(--ease-zm) !important;
+  }
+}
+
+/* Metric-matched fallback for Big Shoulders, so headlines don't shift when it loads. */
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial");
+  ascent-override: 113.37%;
+  descent-override: 24.68%;
+  line-gap-override: 0%;
+  size-adjust: 86.93%;
+}
+
+/* Page container: 1240 px content, 16 / 24 / 32 px gutters. */
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  max-width: calc(var(--container-content) + 4rem);
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Lets the browser skip layout and paint for sections until they are near the screen. */
+@utility section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+@utility hero-backdrop {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--color-plate-blue) 18%, transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-steel) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-steel) 55%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  :root {
+    --focus: var(--color-link);
+    --header-h: 64px;
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  /* Rubber bands switch the focus ring to plate yellow so it stays visible. */
+  .on-rubber {
+    --focus: var(--color-plate-yellow);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Grid items may shrink below their content (wide tables scroll inside instead). */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  ::selection {
+    background: var(--color-plate-blue);
+    color: var(--color-paper);
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Accordions open with a short height transition where the browser supports it. */
+  details::details-content {
+    transition:
+      height 200ms var(--ease-zm),
+      content-visibility 200ms allow-discrete;
+    height: 0;
+    overflow: clip;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Long-form content (blog, changelog, legal). */
+@layer components {
+  .prose-zm {
+    max-width: var(--container-prose);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+  .prose-zm > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-zm h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-top: 2.25em;
+  }
+  .prose-zm h3 {
+    font-weight: 600;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    margin-top: 1.75em;
+  }
+  .prose-zm h2 + *,
+  .prose-zm h3 + * {
+    margin-top: 0.75em;
+  }
+  .prose-zm a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-zm ul,
+  .prose-zm ol {
+    padding-left: 1.25em;
+  }
+  .prose-zm ul {
+    list-style: disc;
+  }
+  .prose-zm ol {
+    list-style: decimal;
+  }
+  .prose-zm li + li {
+    margin-top: 0.4em;
+  }
+  .prose-zm strong {
+    font-weight: 600;
+  }
+  .prose-zm blockquote {
+    border-left: 3px solid var(--color-steel);
+    padding-left: 1em;
+    color: var(--color-graphite);
+  }
+  .prose-zm table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-zm th,
+  .prose-zm td {
+    text-align: left;
+    padding: 0.6em 0.75em;
+    border-bottom: 1px solid var(--color-steel);
+    vertical-align: top;
+  }
+  .prose-zm th {
+    font-weight: 600;
+  }
+  .prose-zm code {
+    font-size: 0.9em;
+    background: var(--color-paper);
+    border: 1px solid var(--color-steel);
+    border-radius: var(--radius-control);
+    padding: 0.1em 0.35em;
+  }
+  .prose-zm hr {
+    border: 0;
+    border-top: 1px solid var(--color-steel);
+  }
+}
