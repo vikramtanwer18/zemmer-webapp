@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3010",
+    "dev": "next dev --port 3113",
     "build": "next build",
-    "start": "next start --port 3010",
+    "start": "next start --port 3113",
     "lint": "eslint . && pnpm lint:copy",
     "lint:copy": "tsx scripts/check-copy.ts",
     "typecheck": "next typegen && tsc --noEmit",
