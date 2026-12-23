@@ -1,65 +1,53 @@
-/**
- * Screenshots of the Zemmer app, shown on the site where a product picture helps.
- *
- * Every slot below currently shows a PLACEHOLDER: an app-shaped skeleton with no names or numbers.
- * To use a real screenshot instead:
- * 1. Take it from a Zemmer account you're allowed to show (a demo gym, or blur member names and
- *    phone numbers). WebP or PNG, about 1600 px wide for desktop screens, 780 px for phone screens.
- * 2. Put the file in public/screenshots/ (e.g. public/screenshots/dashboard.webp).
- * 3. Replace the slot's entry with the image's details, e.g.
- *      dashboard: { src: "/screenshots/dashboard.webp", alt: "Owner dashboard with today's collection", width: 1600, height: 1000 },
- *    (width and height are the image's real pixel size).
- * Delete a slot's entry to show text and module icons there instead.
- */
+/** Real Zemmer screens rendered with fictional demo records. Only publish sanitised captures here. */
+export type Screenshot = {
+  src: string;
+  srcSet: string;
+  alt: string;
+  width: number;
+  height: number;
+};
 
-/** Skeleton layouts for placeholder screens. */
-export type ScreenLayout = "dashboard" | "list" | "form" | "chat" | "calendar" | "invoice" | "board" | "pass" | "pay";
+function capture(id: string, alt: string, height?: number): Screenshot {
+  const phone = id.startsWith("member-");
+  const base = `/screenshots/${id}`;
+  const width = phone ? 1242 : 2732;
+  const src = `${base}.webp`;
+  const previews = phone ? [620] : [768, 1440];
 
-export type Screenshot =
-  | {
-      /** Path under public/, e.g. "/screenshots/dashboard.webp". */
-      src: string;
-      /** What the screen shows, for screen readers. */
-      alt: string;
-      width: number;
-      height: number;
-    }
-  | {
-      /** Placeholder until the real screenshot is added. */
-      placeholder: ScreenLayout;
-      alt: string;
-    };
+  return {
+    src,
+    srcSet: [...previews.map((w) => `${base}-${w}.webp ${w}w`), `${src} ${width}w`].join(", "),
+    alt,
+    width,
+    height: height ?? (phone ? 2532 : 1728),
+  };
+}
 
-/**
- * Slot ids:
- * - "dashboard": home page hero (desktop screen)
- * - a module slug from content/features.ts: that module's page, its home card and its /product row
- * - "member-pass", "member-history", "member-pay", "member-booking", "member-invoices": phone screens
- *   on /member-app ("member-pass" also appears on the home page)
- */
 export const screenshots: Record<string, Screenshot | undefined> = {
-  dashboard: { placeholder: "dashboard", alt: "Zemmer owner dashboard" },
-
-  members: { placeholder: "list", alt: "Zemmer member list" },
-  billing: { placeholder: "invoice", alt: "Zemmer GST invoice" },
-  attendance: { placeholder: "list", alt: "Zemmer front desk check-ins" },
-  classes: { placeholder: "calendar", alt: "Zemmer class schedule" },
-  staff: { placeholder: "list", alt: "Zemmer staff and PT packages" },
-  branches: { placeholder: "dashboard", alt: "Zemmer branch comparison" },
-  leads: { placeholder: "board", alt: "Zemmer leads pipeline" },
-  whatsapp: { placeholder: "chat", alt: "Zemmer WhatsApp reminders" },
-  retention: { placeholder: "list", alt: "Zemmer retention list" },
-  workouts: { placeholder: "form", alt: "Zemmer workout plan" },
-  reports: { placeholder: "dashboard", alt: "Zemmer reports dashboard" },
-  copilot: { placeholder: "chat", alt: "Zemmer AI copilot" },
-
-  "member-pass": { placeholder: "pass", alt: "Zemmer member app pass" },
-  "member-history": { placeholder: "list", alt: "Zemmer member app check-in history" },
-  "member-pay": { placeholder: "pay", alt: "Zemmer member app payment" },
-  "member-booking": { placeholder: "calendar", alt: "Zemmer member app class booking" },
-  "member-invoices": { placeholder: "invoice", alt: "Zemmer member app invoices" },
+  dashboard: capture(
+    "dashboard",
+    "Zemmer owner dashboard with member counts, renewal rate, collections and dues",
+    1564,
+  ),
+  members: capture("members", "Member directory with plans, expiry dates, branch and membership status"),
+  billing: capture("billing", "GST invoice showing line items, tax, payments and the remaining balance"),
+  attendance: capture("attendance", "Front desk check-ins, check-outs and the number of members in the gym"),
+  classes: capture("classes", "Weekly class schedule with trainers, bookings and available places"),
+  staff: capture("staff", "Staff invitation and team list with roles and branch access"),
+  branches: capture("branches", "Daily visits and collections with a side-by-side comparison of two branches"),
+  leads: capture("leads", "Leads grouped by stage from first enquiry to trial and follow-up"),
+  whatsapp: capture("whatsapp", "WhatsApp conversation about renewing a membership alongside a reminder template"),
+  retention: capture("retention", "Members who need follow-up, reasons for each flag and suggested actions"),
+  workouts: capture("workouts", "Workout templates with training level, schedule and member assignments"),
+  reports: capture("reports", "Revenue report comparing invoices with collections and listing payments received", 1840),
+  copilot: capture("copilot", "Zemmer Copilot answering questions about branch collections and upcoming renewals"),
+  "member-pass": capture("member-pass", "Demo membership card with a QR pass, plan and expiry date"),
+  "member-history": capture("member-history", "A four-day training streak and recent check-in and check-out times"),
+  "member-pay": capture("member-pay", "Member payment screen showing dues, partial payment and online payment options"),
+  "member-booking": capture("member-booking", "Member class schedule with a booking, open places and a waitlist"),
+  "member-invoices": capture("member-invoices", "Paid member invoice with GST breakdown and a PDF download button"),
 };
 
 export function getScreenshot(id: string): Screenshot | undefined {
-  return screenshots[id];
+  return Object.hasOwn(screenshots, id) ? screenshots[id] : undefined;
 }

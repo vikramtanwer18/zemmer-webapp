@@ -133,7 +133,7 @@ function SpotlightCard({ feature, className }: { feature: Feature; className?: s
       </div>
       {hasScreenshot(feature.slug) ? (
         <div className="mt-auto bg-concrete px-6 pt-6">
-          <AppScreenshot id={feature.slug} className="rounded-b-none" />
+          <AppScreenshot id={feature.slug} expandable={false} className="rounded-b-none" />
         </div>
       ) : null}
     </article>

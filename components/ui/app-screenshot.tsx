@@ -1,53 +1,57 @@
-import { getFeature } from "@/content/features";
 import { getScreenshot } from "@/content/screenshots";
-import type { Plate } from "@/content/types";
 import { cx } from "./cx";
-import { ScreenPlaceholder } from "./screen-placeholder";
 
-/* Plain <img>: screenshots are already sized and compressed, and this works on any Node host. */
+/* WebP files and their responsive variants are already compressed in public/screenshots. */
 /* eslint-disable @next/next/no-img-element */
 
-/** Accent colour for a slot: the module's plate, green for member-app screens, else brand blue. */
-function plateFor(id: string): Plate {
-  if (id.startsWith("member-")) return "green";
-  return getFeature(id)?.plate ?? "blue";
-}
-
-/**
- * A screenshot of the Zemmer app from content/screenshots.ts, in a desktop panel or a drawn phone
- * frame. Slots marked `placeholder` show a skeleton screen until the real image is added; slots
- * with no entry render nothing, so callers can show text instead.
- */
 export function AppScreenshot({
   id,
   frame = "desktop",
   priority = false,
+  expandable = true,
   className,
 }: {
   id: string;
   frame?: "desktop" | "phone";
   /** Load straight away (above the fold) instead of lazily. */
   priority?: boolean;
+  /** Disable inside a card whose entire surface already links to a module. */
+  expandable?: boolean;
   className?: string;
 }) {
   const shot = getScreenshot(id);
   if (!shot) return null;
 
-  const content =
-    "placeholder" in shot ? (
-      <ScreenPlaceholder layout={shot.placeholder} plate={plateFor(id)} frame={frame} label={shot.alt} />
-    ) : (
-      <img
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
-        className="block h-auto w-full"
-      />
-    );
+  const sizes =
+    frame === "phone" ? "17.25rem" : id === "dashboard" ? "min(100vw - 2rem, 68rem)" : "min(100vw - 2rem, 40rem)";
+  const picture = (
+    <img
+      src={shot.src}
+      srcSet={shot.srcSet}
+      sizes={sizes}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+      className="block h-auto w-full"
+    />
+  );
+
+  const content = expandable ? (
+    <a
+      href={shot.src}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Open full-size screenshot in a new tab. ${shot.alt}`}
+      className="block cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-link"
+    >
+      {picture}
+    </a>
+  ) : (
+    picture
+  );
 
   if (frame === "phone") {
     return (
