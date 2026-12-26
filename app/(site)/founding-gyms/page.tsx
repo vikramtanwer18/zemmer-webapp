@@ -3,17 +3,11 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
 
 const programme = site.foundingGyms;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Founding gyms programme",
-  description:
-    "Join Zemmer's founding gyms: early access in return for feedback. Read what you get, what we ask and how to apply.",
-  path: "/founding-gyms",
-  noindex: !programme.enabled,
-});
+export const metadata: Metadata = routeMetadata("/founding-gyms", { noindex: !programme.enabled });
 
 /**
  * Plan §4.8. Only rendered when Zemmer runs the programme; every term comes from

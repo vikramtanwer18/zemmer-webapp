@@ -1,8 +1,9 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { AppScreenshot, hasScreenshot } from "@/components/ui/app-screenshot";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
 import { cx } from "@/components/ui/cx";
 import { FaqList } from "@/components/ui/faq-list";
@@ -12,9 +13,12 @@ import Link from "@/components/ui/link";
 import { plateBg, PlateDot, PlateTag } from "@/components/ui/plate";
 import { PlateTile } from "@/components/ui/plate-tile";
 import { TrialLine } from "@/components/ui/trial-line";
-import { features, getFeature, type Feature } from "@/content/features";
+import { features, getFeature, isIndexable, type Feature } from "@/content/features";
+import { isSeoPath } from "@/content/seo";
+import { solutionsForModule } from "@/content/solutions";
 import { signupUrl } from "@/lib/links";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 type Props = { params: Promise<{ module: string }> };
 
@@ -26,12 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { module } = await params;
   const feature = getFeature(module);
   if (!feature) return {};
-  return pageMetadata({
-    title: feature.meta.title,
-    description: feature.meta.description,
-    path: `/product/${feature.slug}`,
-    ownImage: true,
-  });
+  const path = `/product/${feature.slug}`;
+  return isSeoPath(path) ? routeMetadata(path, { ownImage: true, noindex: !isIndexable(feature) }) : {};
 }
 
 /** Shown in the hero until a real screenshot of this module is added (content/screenshots.ts). */
@@ -66,6 +66,7 @@ export default async function ModulePage({ params }: Props) {
     .map((slug) => getFeature(slug))
     .filter((f) => f !== undefined)
     .slice(0, 3);
+  const fits = solutionsForModule(feature.slug);
   const location = `module-${feature.slug}`;
 
   return (
@@ -135,7 +136,7 @@ export default async function ModulePage({ params }: Props) {
 
       <Section aria-labelledby="how-title" className="border-t border-steel">
         <h2 id="how-title" className="font-display text-h2 font-extrabold">
-          How it works
+          How {feature.topic} works
         </h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-2">
           {feature.steps.map((step, i) => (
@@ -157,7 +158,7 @@ export default async function ModulePage({ params }: Props) {
 
       <Section tone="paper" aria-labelledby="details-title" className="border-y border-steel">
         <h2 id="details-title" className="font-display text-h2 font-extrabold">
-          The details
+          What {feature.topic} includes
         </h2>
         <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
           {feature.details.map((detail) => (
@@ -187,13 +188,25 @@ export default async function ModulePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {fits.length > 0 ? (
+            <p className="mt-6 text-body text-graphite">
+              See Zemmer for your kind of gym:{" "}
+              {fits.map((s, i) => (
+                <Fragment key={s.slug}>
+                  {i > 0 ? ", " : ""}
+                  <TextLink href={`/solutions/${s.slug}`}>{s.name}</TextLink>
+                </Fragment>
+              ))}
+              .
+            </p>
+          ) : null}
         </Section>
       ) : null}
 
       <Section space="tight" aria-labelledby="faq-title" className="border-t border-steel">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 id="faq-title" className="font-display text-h2 font-extrabold lg:col-span-4">
-            Questions
+            Questions about {feature.topic}
           </h2>
           <FaqList items={feature.faq} className="lg:col-span-8" />
         </div>

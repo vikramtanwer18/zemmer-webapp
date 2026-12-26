@@ -44,7 +44,11 @@ describe("billing periods", () => {
   });
 
   it("finds the lowest monthly price", () => {
-    expect(lowestMonthlyMinor(data.plans)).toBe(149900);
+    // Compared with the plan itself, not a typed amount, so a price change doesn't break it.
+    const cheapest = priceFor(starter, "MONTHLY")!.amountMinor;
+    expect(cheapest).toBeLessThan(priceFor(growth, "MONTHLY")!.amountMinor);
+    expect(lowestMonthlyMinor([...data.plans].reverse())).toBe(cheapest);
+    expect(lowestMonthlyMinor([])).toBeUndefined();
   });
 
   it("labels the billing", () => {

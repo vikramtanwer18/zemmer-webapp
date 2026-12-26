@@ -12,12 +12,14 @@ import { Container, Section } from "@/components/ui/layout";
 import { Price } from "@/components/ui/price";
 import { TrialLine } from "@/components/ui/trial-line";
 import { getFeature } from "@/content/features";
+import { isSeoPath } from "@/content/seo";
 import { solutions, getSolution } from "@/content/solutions";
 import { signupUrl } from "@/lib/links";
 import { getPlans } from "@/lib/plans";
 import { gstNote, isIncluded, planLimits, priceFor } from "@/lib/plans/derive";
 import { limitText } from "@/components/pricing/limit-text";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,11 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) return {};
-  return pageMetadata({
-    title: solution.meta.title,
-    description: solution.meta.description,
-    path: `/solutions/${solution.slug}`,
-  });
+  const path = `/solutions/${solution.slug}`;
+  return isSeoPath(path) ? routeMetadata(path) : {};
 }
 
 /** The plan that usually fits, read from the plans API by code. Renders nothing if the code is gone. */
@@ -244,7 +243,7 @@ export default async function SolutionPage({ params }: Props) {
       <Section space="tight" aria-labelledby="faq-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 id="faq-title" className="font-display text-h2 font-extrabold lg:col-span-4">
-            Questions
+            Questions about Zemmer for {solution.name.toLowerCase()}
           </h2>
           <FaqList items={solution.faq} className="lg:col-span-8" />
         </div>

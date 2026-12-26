@@ -19,7 +19,6 @@ export interface Solution {
   planCode: string;
   planReason: string;
   faq: FaqItem[];
-  meta: { title: string; description: string };
   /** Extra section for chains: branch comparison and per-branch permissions. */
   multiBranch?: boolean;
 }
@@ -29,7 +28,7 @@ export const solutions: Solution[] = [
     slug: "independent-gyms",
     name: "Independent gyms",
     hero: {
-      title: "Run your gym without the register and the calculator",
+      title: "Gym software for independent gyms, without the register",
       lead: "For owners of a single gym who still do the accounts at night. Fees, GST bills, check-ins and renewals, on the desk phone.",
     },
     situation:
@@ -67,17 +66,12 @@ export const solutions: Solution[] = [
         a: "Change plans and add the branch. Your members, payments and history stay where they are.",
       },
     ],
-    meta: {
-      title: "Gym software for independent gyms in India",
-      description:
-        "For single-location gyms: member records, GST bills, UPI payments, QR check-in and an expiring list your desk can work from.",
-    },
   },
   {
     slug: "multi-branch",
     name: "Multi-branch chains",
     hero: {
-      title: "One login for every branch",
+      title: "Gym chain software with one login for every branch",
       lead: "For owners running two to ten branches. See every branch's day on one screen, and keep each manager to their own branch.",
     },
     situation:
@@ -116,17 +110,12 @@ export const solutions: Solution[] = [
         a: "Talk to sales and we'll set up a plan for your chain.",
       },
     ],
-    meta: {
-      title: "Multi-branch gym management software",
-      description:
-        "For gym chains with 2 to 10 branches: one login, a branch switcher, per-branch staff permissions and a side-by-side comparison.",
-    },
   },
   {
     slug: "studios",
     name: "Studios",
     hero: {
-      title: "Fill every class, without the WhatsApp group",
+      title: "Fitness studio management software, without the WhatsApp group",
       lead: "For yoga, Pilates, dance and martial arts studios and CrossFit boxes. Schedules, class limits per plan and waitlists that move up on their own.",
     },
     situation:
@@ -164,17 +153,12 @@ export const solutions: Solution[] = [
         a: "Yes. Set the plan's duration and the batch timing, and members on it can book only that batch.",
       },
     ],
-    meta: {
-      title: "Studio software for yoga, dance and CrossFit",
-      description:
-        "Class schedules, booking limits per plan and automatic waitlists for yoga, Pilates, dance and martial arts studios and CrossFit boxes.",
-    },
   },
   {
     slug: "personal-training",
     name: "Personal training",
     hero: {
-      title: "Every session counted, every package paid",
+      title: "Personal training software that counts every session",
       lead: "For PT studios and trainers who sell packages. Track sessions used, collect payments with GST invoices and work out trainer payouts.",
     },
     situation:
@@ -212,14 +196,14 @@ export const solutions: Solution[] = [
         a: "Trainers see their sessions. Who sees the money is up to you, set by role.",
       },
     ],
-    meta: {
-      title: "PT package and trainer software for gyms",
-      description:
-        "Sell personal training packages, track every session, bill with GST and see sessions per trainer for monthly payouts.",
-    },
   },
 ];
 
 export function getSolution(slug: string): Solution | undefined {
   return solutions.find((s) => s.slug === slug);
+}
+
+/** Solution pages where this module solves one of the problems, for links from the module page. */
+export function solutionsForModule(module: string): Solution[] {
+  return solutions.filter((s) => s.problems.some((p) => p.modules.includes(module)));
 }

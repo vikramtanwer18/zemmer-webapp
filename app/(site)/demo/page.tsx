@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { DemoForm } from "@/components/forms/demo-form";
 import { ButtonLink } from "@/components/ui/button";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Container } from "@/components/ui/layout";
 import { TrialLine } from "@/components/ui/trial-line";
 import { signupUrl } from "@/lib/links";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Book a demo of Zemmer",
-  description:
-    "A 30-minute call to see Zemmer with your plans, batches and branches, get your data questions answered and leave with a setup plan.",
-  path: "/demo",
-});
+export const metadata: Metadata = routeMetadata("/demo");
 
 const callSteps = [
   {
@@ -35,9 +32,15 @@ const callSteps = [
 export default function DemoPage() {
   return (
     <section className="py-12 md:py-16 lg:py-24">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Book a demo", path: "/demo" },
+        ])}
+      />
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <h1 className="font-display text-h1 font-extrabold">Book a demo</h1>
+          <h1 className="font-display text-h1 font-extrabold">Book a gym software demo</h1>
           <p className="mt-5 max-w-[34rem] text-lead text-graphite">
             A 30-minute call, on the phone or a video call, with someone who knows how a gym front desk works.
           </p>

@@ -173,7 +173,7 @@ export function Features() {
         ))}
       </ul>
       <div className="mt-8 text-center">
-        <TextLink href="/product">See every feature</TextLink>
+        <TextLink href="/product">See all gym management features</TextLink>
       </div>
     </Section>
   );

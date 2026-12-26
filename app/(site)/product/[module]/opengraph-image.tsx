@@ -4,9 +4,16 @@ import { ImageResponse } from "next/og";
 import { features, getFeature } from "@/content/features";
 import type { Plate } from "@/content/types";
 
-export const alt = "Zemmer module";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
+
+/** One image per module, with alt text that says what the card shows. */
+export async function generateImageMetadata({ params }: { params: Promise<{ module: string }> }) {
+  const feature = getFeature((await params).module);
+  const alt = feature
+    ? `${feature.name} in Zemmer: ${feature.hero.title}`
+    : "Zemmer: gym management software for India";
+  return [{ id: "card", alt, size, contentType: "image/png" }];
+}
 
 // Token values from CLAUDE.md §5.1 (ImageResponse can't read CSS variables).
 const plateHex: Record<Plate, string> = {
@@ -79,7 +86,8 @@ export default async function Image({ params }: { params: Promise<{ module: stri
           display: "flex",
           fontFamily: display ? "Big Shoulders" : undefined,
           fontWeight: 800,
-          fontSize: 112,
+          // Long titles get smaller type so they stay clear of the line below.
+          fontSize: title.length > 45 ? 92 : 112,
           lineHeight: 0.95,
           letterSpacing: "-0.01em",
           maxWidth: 1000,

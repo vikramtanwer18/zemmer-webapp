@@ -6,7 +6,7 @@ import { themeInitScript } from "@/components/layout/theme-script";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import { ANALYTICS_PROVIDER, PLAUSIBLE_DOMAIN, SITE_URL } from "@/lib/env";
-import { organizationJsonLd } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import "@/styles/globals.css";
 
 const display = Big_Shoulders({
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <SiteScripts />
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {ANALYTICS_PROVIDER === "vercel" ? (
           <>
             <Script id="va-queue" strategy="afterInteractive">

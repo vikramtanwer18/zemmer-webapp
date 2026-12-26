@@ -41,6 +41,7 @@ const schemas = {
   }),
   legal: z.object({
     title: z.string().min(1),
+    metaTitle: z.string().min(1).max(51),
     description: z.string().min(1).max(155),
     updated: isoDate,
     draft: z.boolean().default(false),

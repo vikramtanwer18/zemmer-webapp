@@ -14,6 +14,8 @@ export const site = {
     legalName: "Zemmer",
     address: "SB-8A, Rajni Vihar, Jaipur, Rajasthan, India",
     city: "Jaipur",
+    /** The same address in parts, for structured data. Keep it in step with `address`. */
+    postalAddress: { street: "SB-8A, Rajni Vihar", city: "Jaipur", region: "Rajasthan", country: "IN" },
   },
 
   contact: {

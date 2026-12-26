@@ -8,50 +8,16 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Container, Section, SectionHeading } from "@/components/ui/layout";
 import { TrialLine } from "@/components/ui/trial-line";
 import { pricingFaq } from "@/content/faq";
-import { site } from "@/content/site";
 import { getPlans, type PlansData } from "@/lib/plans";
-import { cycleLabel, cycleSlug, featureOf, gstNote } from "@/lib/plans/derive";
+import { featureOf, gstNote } from "@/lib/plans/derive";
 import { formatCount } from "@/lib/plans/format";
-import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, softwareJsonLd } from "@/lib/seo/json-ld";
+import { budgetFaq, pricingDescription } from "@/lib/seo/pricing";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Pricing: gym software plans in INR",
-  description:
-    "Zemmer plans for single gyms and chains, priced in rupees. Compare members, branches and features, then start a free trial.",
-  path: "/pricing",
-});
-
-function rupees(paise: number): string {
-  return (paise / 100).toFixed(2);
-}
-
-/** SoftwareApplication with one Offer per plan per billing period, all from the API. */
-function softwareJsonLd(data: PlansData) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: site.name,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, Android, iOS",
-    url: absoluteUrl("/pricing"),
-    description: site.description,
-    offers: data.plans.flatMap((plan) =>
-      plan.prices.map((price) => ({
-        "@type": "Offer",
-        name: `${plan.name}, ${cycleLabel[price.cycle]}`,
-        price: rupees(price.amountMinor),
-        priceCurrency: plan.currency,
-        url: absoluteUrl(`/pricing?period=${cycleSlug[price.cycle]}`),
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: rupees(price.amountMinor),
-          priceCurrency: plan.currency,
-          billingDuration: `P${price.months}M`,
-          valueAddedTaxIncluded: data.taxInclusive,
-        },
-      })),
-    ),
-  };
+/** The description quotes the lowest price, so it is built from the plans API like the page. */
+export async function generateMetadata(): Promise<Metadata> {
+  return routeMetadata("/pricing", { description: pricingDescription(await getPlans()) });
 }
 
 /** "5,000 to 20,000 WhatsApp messages a month", from the plans that include WhatsApp. */
@@ -74,7 +40,9 @@ export default async function PricingPage() {
       <section className="pt-12 pb-16 md:pt-16 md:pb-24 lg:pt-20">
         <Container>
           <div className="max-w-[46rem]">
-            <h1 className="font-display text-h1 font-extrabold">Simple plans for every size of gym</h1>
+            <h1 className="font-display text-h1 font-extrabold">
+              Affordable gym management software for every size of gym
+            </h1>
             <div className="mt-5 grid gap-1 text-lead text-graphite">
               <TrialLine className="text-lead text-ink" />
               <p>{data.taxInclusive ? "All prices in INR, including GST." : "All prices in INR, excluding 18% GST."}</p>
@@ -114,7 +82,11 @@ export default async function PricingPage() {
       </Section>
 
       <Section id="compare-plans" aria-labelledby="compare">
-        <SectionHeading id="compare" title="Compare plans" lead="Everything each plan includes, side by side." />
+        <SectionHeading
+          id="compare"
+          title="Compare gym software plans"
+          lead="Everything each plan includes, side by side."
+        />
         <div className="mt-10">
           <ComparisonTable plans={data.plans} />
         </div>
@@ -149,7 +121,7 @@ export default async function PricingPage() {
               Read the full <TextLink href="/legal/refund-cancellation">refund and cancellation policy</TextLink>.
             </p>
           </div>
-          <FaqList items={pricingFaq} className="lg:col-span-8" />
+          <FaqList items={[...budgetFaq(data), ...pricingFaq]} className="lg:col-span-8" />
         </div>
       </Section>
 

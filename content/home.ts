@@ -5,13 +5,13 @@
 export const home = {
   hero: {
     badge: { label: "New", text: "AI business copilot for gym owners", href: "/product/copilot" },
-    title: "Run your gym on one platform",
-    lead: "Members, QR check-in and check-out, GST billing, CRM, WhatsApp automation and an AI business copilot. Built for gyms, studios and chains across India.",
+    title: "AI-Powered Gym Management Software for India",
+    lead: "Memberships, QR attendance, GST billing, gym CRM, WhatsApp automation and an AI business copilot, on one platform. Built for gyms, studios and chains across India.",
     proof: ["GST-ready invoices", "UPI and card via Razorpay", "Official WhatsApp Business API", "Works on any phone"],
   },
 
   features: {
-    title: "Everything your gym needs, in one place",
+    title: "Every job at your gym, in one place",
     lead: "From the front desk to your bank account. Each part works on its own and better together.",
     /** The six modules shown as large cards, in order. */
     spotlight: ["members", "attendance", "billing", "leads", "whatsapp", "copilot"],
@@ -83,10 +83,10 @@ export const home = {
   },
 
   pricing: {
-    title: "Simple pricing that grows with you",
+    title: "Affordable plans that grow with your gym",
   },
 
-  faqTitle: "Questions owners ask",
+  faqTitle: "Questions owners ask about gym management software",
   cta: {
     title: "Run your gym on one platform",
     lead: "Start a free trial today, or book a 30-minute demo and we'll set it up with you.",

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
 import { signupUrl } from "@/lib/links";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Why Zemmer instead of a register or Excel",
-  description:
-    "Task by task: how Zemmer compares with a register, Excel and WhatsApp, and with desktop gym software you install on one computer.",
-  path: "/why-zemmer",
-});
+export const metadata: Metadata = routeMetadata("/why-zemmer");
 
 interface Comparison {
   task: string;
@@ -143,10 +139,14 @@ export default function WhyZemmerPage() {
       <section className="pt-12 pb-12 md:pt-20 md:pb-16">
         <Container>
           <div className="max-w-[48rem]">
-            <h1 className="font-display text-h1 font-extrabold">What changes when the register goes</h1>
+            <h1 className="font-display text-h1 font-extrabold">
+              Gym software compared with registers, Excel and desktop programs
+            </h1>
             <p className="mt-6 text-lead text-graphite">
               Most gyms run on a register, an Excel sheet and WhatsApp. Some have desktop software on the front desk
-              computer. Here is how the daily jobs compare, task by task.
+              computer. Here is how <TextLink href="/product/billing">billing</TextLink>,{" "}
+              <TextLink href="/product/attendance">attendance</TextLink>,{" "}
+              <TextLink href="/product/whatsapp">reminders</TextLink> and the other daily jobs compare, task by task.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={signupUrl({ location: "why-zemmer" })} size="lg" cta="why-zemmer">
