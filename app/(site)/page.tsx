@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/ui/faq-list";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/layout";
 import {
   AppAndBranches,
@@ -14,20 +15,19 @@ import {
 } from "@/components/sections/home/sections";
 import { homeFaq } from "@/content/faq";
 import { home } from "@/content/home";
-import { pageMetadata } from "@/lib/seo";
+import { getPlans } from "@/lib/plans";
+import { routeMetadata } from "@/lib/seo";
+import { softwareJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Zemmer: run your gym on one platform",
-  description:
-    "Gym software for India: members, QR check-in and check-out, GST billing, CRM, WhatsApp automation and an AI copilot.",
-  path: "/",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = routeMetadata("/");
 
 /** Home. Rubber bands: the calculator and the footer. */
-export default function HomePage() {
+export default async function HomePage() {
+  const plans = await getPlans();
+
   return (
     <>
+      <JsonLd data={softwareJsonLd(plans)} />
       <Hero />
       <Features />
       <Steps />

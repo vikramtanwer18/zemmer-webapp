@@ -11,14 +11,10 @@ import { TrialLine } from "@/components/ui/trial-line";
 import { getFeature, memberApp } from "@/content/features";
 import type { FaqItem } from "@/content/types";
 import { signupUrl } from "@/lib/links";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Gym member app, no app store needed",
-  description:
-    "A member app that installs from a link: QR check-in pass, dues and renewals by UPI, class booking and GST invoices on the member's phone.",
-  path: "/member-app",
-});
+export const metadata: Metadata = routeMetadata("/member-app");
 
 const points = [
   {
@@ -98,9 +94,7 @@ export default function MemberAppPage() {
         <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <PlateTile plate={memberApp.plate} slug="member-app" size={40} />
-            <h1 className="mt-5 font-display text-h1 font-extrabold">
-              A gym pass that lives on the member&apos;s phone
-            </h1>
+            <h1 className="mt-5 font-display text-h1 font-extrabold">A gym member app that needs no app store</h1>
             <p className="mt-6 max-w-[34rem] text-lead text-graphite">
               Members open a link and get their QR pass, dues, class bookings and invoices. Nothing to download from an
               app store, nothing for your desk to install.
@@ -152,7 +146,7 @@ export default function MemberAppPage() {
       <Section aria-labelledby="screens-title">
         <div className="max-w-[44rem]">
           <h2 id="screens-title" className="font-display text-h2 font-extrabold">
-            What members can do
+            What members can do in the app
           </h2>
           <p className="mt-4 text-lead text-graphite">
             The things members ask the desk about most, on their own phone.
@@ -178,7 +172,7 @@ export default function MemberAppPage() {
       <Section space="tight" aria-labelledby="faq-title" className="border-t border-steel">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 id="faq-title" className="font-display text-h2 font-extrabold lg:col-span-4">
-            What owners ask
+            What owners ask about the member app
           </h2>
           <FaqList items={faq} className="lg:col-span-8" />
         </div>

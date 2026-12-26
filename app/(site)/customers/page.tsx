@@ -3,12 +3,9 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/ui/cta-band";
 import { Container } from "@/components/ui/layout";
 import { proof } from "@/content/proof";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Gyms that run on Zemmer",
-  description: "Gym owners across India on how they run their front desk, billing and renewals with Zemmer.",
-  path: "/customers",
+export const metadata: Metadata = routeMetadata("/customers", {
   // Hidden until approved stories exist (plan §2).
   noindex: proof.length === 0,
 });

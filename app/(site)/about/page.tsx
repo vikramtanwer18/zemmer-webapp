@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { TextLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
 import { site, telHref } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "About Zemmer",
-  description:
-    "Why Zemmer exists: gym software for owners who run their desk on registers, Excel and WhatsApp today. Built in Jaipur for gyms across India.",
-  path: "/about",
-});
+export const metadata: Metadata = routeMetadata("/about");
 
 const promises = [
   {
@@ -34,9 +31,16 @@ const promises = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
+
       <section className="py-12 md:py-16 lg:py-24">
         <Container>
-          <h1 className="max-w-[16ch] font-display text-h1 font-extrabold">Why Zemmer exists</h1>
+          <h1 className="max-w-[18ch] font-display text-h1 font-extrabold">Why we built Zemmer for Indian gyms</h1>
           <div className="mt-8 grid gap-6 text-lead text-graphite lg:grid-cols-12 lg:gap-8">
             <div className="max-w-[68ch] space-y-5 lg:col-span-7">
               <p>
@@ -50,8 +54,13 @@ export default function AboutPage() {
                 home at 10 pm.
               </p>
               <p className="text-ink">
-                Zemmer is built for that owner: memberships, GST bills, UPI payments, QR check-ins, leads, WhatsApp
-                reminders and a member app, in one place that works on any phone.
+                Zemmer is gym management software built for that owner:{" "}
+                <TextLink href="/product/members">memberships</TextLink>,{" "}
+                <TextLink href="/product/billing">GST bills and UPI payments</TextLink>,{" "}
+                <TextLink href="/product/attendance">QR check-ins</TextLink>,{" "}
+                <TextLink href="/product/leads">leads</TextLink>,{" "}
+                <TextLink href="/product/whatsapp">WhatsApp reminders</TextLink> and a{" "}
+                <TextLink href="/member-app">member app</TextLink>, in one place that works on any phone.
               </p>
             </div>
           </div>

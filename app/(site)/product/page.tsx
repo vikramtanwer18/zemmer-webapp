@@ -1,7 +1,8 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { AppScreenshot, hasScreenshot } from "@/components/ui/app-screenshot";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, TextLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
@@ -9,15 +10,12 @@ import Link from "@/components/ui/link";
 import { PlateDot } from "@/components/ui/plate";
 import { PlateTile } from "@/components/ui/plate-tile";
 import { featuresByPlate, memberApp } from "@/content/features";
+import { solutions } from "@/content/solutions";
 import { signupUrl } from "@/lib/links";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Gym management software features",
-  description:
-    "Members, GST billing, UPI payments, QR check-in, classes, PT packages and multi-branch: every Zemmer module and what it does.",
-  path: "/product",
-});
+export const metadata: Metadata = routeMetadata("/product");
 
 const memberAppPoints = [
   "A QR pass that refreshes every 30 seconds",
@@ -54,10 +52,22 @@ export default function ProductPage() {
       <section className="pt-12 pb-12 md:pt-16 md:pb-14">
         <Container>
           <div className="max-w-[48rem]">
-            <h1 className="font-display text-h1 font-extrabold">What Zemmer does at your gym</h1>
+            <h1 className="font-display text-h1 font-extrabold">
+              Every feature in Zemmer&apos;s gym management software
+            </h1>
             <p className="mt-6 text-lead text-graphite">
               Each part of Zemmer does one job you do by hand today. They&apos;re grouped by the colour code painted on
               bumper plates.
+            </p>
+            <p className="mt-4 text-body text-graphite">
+              See how they fit your kind of gym:{" "}
+              {solutions.map((s, i) => (
+                <Fragment key={s.slug}>
+                  {i > 0 ? ", " : ""}
+                  <TextLink href={`/solutions/${s.slug}`}>{s.name}</TextLink>
+                </Fragment>
+              ))}
+              .
             </p>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-small" aria-label="Module groups">

@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import { pageSeo, type SeoPath } from "@/content/seo";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/env";
 
 export interface PageMeta {
-  /** Under 60 characters including " | Zemmer". */
+  /** 50 to 60 characters including " | Zemmer", which is added here. */
   title: string;
-  /** Under 155 characters. */
+  /** 140 to 155 characters. */
   description: string;
   /** Path starting with "/", used for the canonical URL. */
   path: string;
   noindex?: boolean;
-  /** Use the title as-is, without the " | Zemmer" suffix (home page). */
-  absoluteTitle?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
   /** Set when the route has its own opengraph-image file, so that file is used. */
@@ -22,11 +21,11 @@ export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path === "/" ? "" : path}`;
 }
 
-/** Builds per-page metadata: canonical, en-IN locale, Open Graph and Twitter cards. */
+/** Builds per-page metadata: title with the brand, canonical, en-IN locale, Open Graph and Twitter cards. */
 export function pageMetadata(meta: PageMeta): Metadata {
-  const title = meta.absoluteTitle ? meta.title : `${meta.title} | ${site.name}`;
+  const title = `${meta.title} | ${site.name}`;
   return {
-    title: meta.absoluteTitle ? { absolute: meta.title } : meta.title,
+    title: { absolute: title },
     description: meta.description,
     alternates: { canonical: absoluteUrl(meta.path) },
     robots: meta.noindex ? { index: false, follow: true } : undefined,
@@ -61,28 +60,11 @@ export function pageMetadata(meta: PageMeta): Metadata {
   };
 }
 
-export function organizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: SITE_URL,
-    logo: absoluteUrl("/icon-512.png"),
-    email: site.contact.supportEmail,
-    areaServed: "IN",
-    sameAs: site.social.map((s) => s.href),
-  };
-}
-
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
-  };
+/** Metadata for a route in content/seo.ts. Pass `overrides` for what is only known at build time. */
+export function routeMetadata(
+  path: SeoPath,
+  overrides: Partial<Pick<PageMeta, "description" | "noindex" | "ownImage">> = {},
+): Metadata {
+  const { title, description } = pageSeo[path];
+  return pageMetadata({ title, description, path, ...overrides });
 }

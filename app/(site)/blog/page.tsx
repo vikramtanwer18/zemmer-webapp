@@ -5,15 +5,11 @@ import { PostList, type PostSummary } from "@/components/content/post-list";
 import { CtaBand } from "@/components/ui/cta-band";
 import { Section } from "@/components/ui/layout";
 import { blogTags, formatDate, listEntries } from "@/lib/content/mdx";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await listEntries("blog");
-  return pageMetadata({
-    title: "Blog: guides for gym owners",
-    description:
-      "Practical guides on running a gym in India: GST, renewals, front desk routines and moving off the register.",
-    path: "/blog",
+  return routeMetadata("/blog", {
     // Keep the index out of search until at least one post is reviewed and published.
     noindex: posts.every((p) => p.frontmatter.draft),
   });

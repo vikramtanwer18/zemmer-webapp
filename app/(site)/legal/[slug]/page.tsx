@@ -9,13 +9,16 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Container } from "@/components/ui/layout";
 import { JsonLd } from "@/components/ui/json-ld";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 const LEGAL_SLUGS = ["privacy", "terms", "refund-cancellation", "cookies"] as const;
 type LegalSlug = (typeof LEGAL_SLUGS)[number];
 
 const frontmatterSchema = z.object({
   title: z.string(),
+  /** Longer title for search results; the page itself shows `title`. */
+  metaTitle: z.string(),
   description: z.string(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   draft: z.boolean().default(false),
@@ -67,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLegalSlug(slug)) return {};
   const doc = await getLegalDoc(slug);
   return pageMetadata({
-    title: doc.title,
+    title: doc.metaTitle,
     description: doc.description,
     path: `/legal/${slug}`,
     noindex: doc.draft,

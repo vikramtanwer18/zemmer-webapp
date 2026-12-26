@@ -473,6 +473,16 @@ Session 2026-11-23: all sample data removed (requested by Zemmer)
 - Resend email verified: a real demo request sent both the team notification and the visitor confirmation.
 - Evidence: lint, types, 48 unit tests, build (60 pages), 72 Playwright tests, end-to-end run (prices, leads, theme, SEO on 29 pages, axe clean in light and dark at 390 and 1440 px).
 
+Session 2026-12-26: keyword targeting and on-page SEO (requested by Zemmer)
+
+- All titles, descriptions and keyword targets moved to `content/seo.ts`; `routeMetadata()` builds the tags. Keyword map, structured data and remaining work: `docs/SEO.md`.
+- The `| Zemmer` suffix now reaches the page title (it was only in the Open Graph title). The duplicate title on `/product/branches` and `/solutions/multi-branch` is fixed.
+- Module, solution and main page h1s name the product category. The home title and h1 are Zemmer's own wording, in title case, as an exception to the sentence-case rule in CLAUDE.md §6.
+- SoftwareApplication on the home page, WebSite on every page, BreadcrumbList on every page except home, fuller Organization details, and alt text per module on the Open Graph images.
+- "From ₹499" and the "under ₹500" FAQ are built from the plans API and disappear when no plan qualifies.
+- Fixed a unit test that still expected the old ₹1,499 Starter price.
+- Evidence: lint, copy check, types, format, 102 unit tests, build and 77 Playwright tests pass (9 skipped by viewport). Every sitemap page was checked with JavaScript off. Lighthouse mobile, local: SEO 100 on `/`, `/pricing` and `/product/billing`; performance 100, 100 and 93. The LCP on `/product/billing` is 3.1 s, over the 2.0 s budget, and was the same before this session. Rich Results Test not run.
+
 Open questions for Zemmer:
 
 - Real screenshots of the Zemmer app for the slots above (from a demo gym, or with member names and numbers blurred). Until then every slot shows a placeholder screen: an app-shaped skeleton in the module's plate colour, no names or numbers (`components/ui/screen-placeholder.tsx`). Replace each slot's entry in `content/screenshots.ts` with the real image.

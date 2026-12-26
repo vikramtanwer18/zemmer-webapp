@@ -66,6 +66,7 @@ Nothing secret may use the `NEXT_PUBLIC_` prefix.
 Copy lives in `content/`, not in components:
 
 - `content/site.ts`: company details, contacts, navigation, announcement bar
+- `content/seo.ts`: page titles, descriptions and keyword targets (see [docs/SEO.md](docs/SEO.md))
 - `content/features.ts`: every module with its status (`live`, `beta`, `coming-soon`)
 - `content/solutions.ts`, `content/faq.ts`, `content/proof.ts` (approved quotes only; empty by default)
 - `content/blog/*.mdx`, `content/changelog/*.mdx`, `content/legal/*.mdx`: long-form pages with front matter.

@@ -7,17 +7,12 @@ import { Section } from "@/components/ui/layout";
 import { PlateTag } from "@/components/ui/plate";
 import { getFeature } from "@/content/features";
 import { formatDate, listEntries } from "@/lib/content/mdx";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
 import { changelogEntries } from "@/content/changelog";
 
 export async function generateMetadata(): Promise<Metadata> {
   const entries = await listEntries("changelog");
-  return pageMetadata({
-    title: "Changelog: what shipped in Zemmer",
-    description: "Every Zemmer release, newest first: what changed for gym owners, front desks and members.",
-    path: "/changelog",
-    noindex: entries.every((e) => e.frontmatter.draft),
-  });
+  return routeMetadata("/changelog", { noindex: entries.every((e) => e.frontmatter.draft) });
 }
 
 export default async function ChangelogPage() {

@@ -12,11 +12,11 @@ export function Wordmark({ onDark = false, className }: { onDark?: boolean; clas
   return (
     <Link href="/" className={cx("inline-flex shrink-0 rounded-control", className)} aria-label="Zemmer home">
       {onDark ? (
-        <img src="/logo/zemmer-logo-on-dark.svg" alt="" width={135} height={28} />
+        <img src="/logo/zemmer-logo-on-dark.svg" alt="Zemmer" width={135} height={28} />
       ) : (
         <>
-          <img src="/logo/zemmer-logo.svg" alt="" width={135} height={28} className="dark:hidden" />
-          <img src="/logo/zemmer-logo-on-dark.svg" alt="" width={135} height={28} className="hidden dark:block" />
+          <img src="/logo/zemmer-logo.svg" alt="Zemmer" width={135} height={28} className="dark:hidden" />
+          <img src="/logo/zemmer-logo-on-dark.svg" alt="Zemmer" width={135} height={28} className="hidden dark:block" />
         </>
       )}
     </Link>

@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/contact-form";
 import { TextLink } from "@/components/ui/button";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Container } from "@/components/ui/layout";
 import { site, telHref, whatsappHref } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact Zemmer sales and support",
-  description:
-    "Call, WhatsApp or email Zemmer about plans and pricing, or get help with your account. 9 am to 7 pm IST, from Jaipur.",
-  path: "/contact",
-});
+export const metadata: Metadata = routeMetadata("/contact");
 
 function ContactBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -25,11 +22,18 @@ export default function ContactPage() {
   const { contact, company } = site;
   return (
     <section className="py-12 md:py-16 lg:py-20">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <h1 className="font-display text-h1 font-extrabold">Talk to us</h1>
+          <h1 className="font-display text-h1 font-extrabold">Contact Zemmer sales and support</h1>
           <p className="mt-5 max-w-[34rem] text-lead text-graphite">
-            Questions about plans, help with your account, or something else. Call, send a WhatsApp or write to us.
+            Questions about <TextLink href="/pricing">plans and pricing</TextLink>, help with your account, or something
+            else. Call, send a WhatsApp or write to us.
           </p>
 
           <div className="mt-10 grid gap-8">

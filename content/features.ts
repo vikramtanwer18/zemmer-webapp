@@ -17,13 +17,15 @@ export interface Feature {
   description: string;
   /** Three specific facts for the home module explorer. */
   explorerFacts: [string, string, string];
+  /** What the module is about in the words owners search for; completes "How … works" and "Questions about …". */
+  topic: string;
+  /** `title` is the page's h1: name the product category, then the outcome. */
   hero: { title: string; lead: string };
   problem: string;
   steps: Step[];
   details: string[];
   related: string[];
   faq: FaqItem[];
-  meta: { title: string; description: string };
 }
 
 export const features: Feature[] = [
@@ -41,8 +43,9 @@ export const features: Feature[] = [
       "Import your Excel sheet with a preview before anything is saved",
       "See everyone expiring in the next 7, 15 or 30 days",
     ],
+    topic: "gym membership management",
     hero: {
-      title: "Every member, every plan, every end date",
+      title: "Gym membership management software that tracks every end date",
       lead: "Add a member at the desk in under a minute, sell the plans you already run, and always know who expires this week.",
     },
     problem:
@@ -90,11 +93,6 @@ export const features: Feature[] = [
         a: "The member moves to the expired list. Their history stays, and you can renew them from the same page.",
       },
     ],
-    meta: {
-      title: "Gym membership management software",
-      description:
-        "Manage gym members, plans, freezes, transfers and renewals in one place. Import from Excel and see who expires this week.",
-    },
   },
   {
     slug: "billing",
@@ -110,8 +108,9 @@ export const features: Feature[] = [
       "UPI and card payments go to your own Razorpay account",
       "Part payments stay on the dues list until they're cleared",
     ],
+    topic: "gym billing",
     hero: {
-      title: "Every bill GST-ready, every rupee tracked",
+      title: "Gym billing software that keeps every bill GST-ready",
       lead: "Take cash, UPI or card at the desk or through a payment link. Zemmer writes the GST invoice and keeps the dues list up to date.",
     },
     problem:
@@ -159,11 +158,6 @@ export const features: Feature[] = [
         a: "Yes. Export any month's invoices as Excel or PDF and send them across.",
       },
     ],
-    meta: {
-      title: "Gym billing software with GST and UPI",
-      description:
-        "GST invoices with CGST/SGST or IGST, UPI and card payments through your own Razorpay account, part payments and a dues list.",
-    },
   },
   {
     slug: "attendance",
@@ -179,8 +173,9 @@ export const features: Feature[] = [
       "Dues and expired plans show in red at the desk",
       "See who is inside right now, and how long each visit lasted",
     ],
+    topic: "gym attendance",
     hero: {
-      title: "Know who walked in, who left, and who still owes",
+      title: "Gym attendance software that shows who walked in and who owes",
       lead: "Members scan their QR on the way in and on the way out. The desk sees their plan and any dues before they reach the floor, and who is inside at any moment.",
     },
     problem:
@@ -233,11 +228,6 @@ export const features: Feature[] = [
         a: "If their plan covers that branch. You choose which branches each plan works at.",
       },
     ],
-    meta: {
-      title: "QR check-in and check-out for gyms",
-      description:
-        "QR check-in and check-out from the member's phone. Staff see dues at the desk, and you see who is inside and who stopped coming.",
-    },
   },
   {
     slug: "classes",
@@ -253,8 +243,9 @@ export const features: Feature[] = [
       "The waitlist moves up when someone cancels",
       "Limit classes per plan, e.g. 12 a month",
     ],
+    topic: "class booking",
     hero: {
-      title: "Full classes, no double bookings",
+      title: "Class booking software with no double bookings",
       lead: "Put your class timings on a schedule. Members book from the app, and when someone cancels, the next person waiting gets the spot.",
     },
     problem:
@@ -301,11 +292,6 @@ export const features: Feature[] = [
         a: "Yes. Sell a drop-in pass at the desk and book them into the class.",
       },
     ],
-    meta: {
-      title: "Class booking software for gyms and studios",
-      description:
-        "Class schedules, booking limits per plan and waitlists that move up automatically when a member cancels.",
-    },
   },
   {
     slug: "staff",
@@ -321,8 +307,9 @@ export const features: Feature[] = [
       "Roles for owner, manager, front desk and trainer",
       "Sessions per trainer each month, for commissions",
     ],
+    topic: "staff and PT management",
     hero: {
-      title: "Every PT session counted",
+      title: "Gym staff management with every PT session counted",
       lead: "Sell PT packages, assign a trainer and track sessions used. Give each person on your team a login that shows only what they need.",
     },
     problem:
@@ -369,11 +356,6 @@ export const features: Feature[] = [
         a: "Each plan includes a number of staff logins. See pricing for the current limits.",
       },
     ],
-    meta: {
-      title: "Trainer, staff and PT package management",
-      description:
-        "Staff roles and permissions for gyms, PT packages that count sessions down, and monthly sessions per trainer for commissions.",
-    },
   },
   {
     slug: "branches",
@@ -389,8 +371,9 @@ export const features: Feature[] = [
       "Staff see only the branch they work at",
       "Collections and check-ins side by side, per branch",
     ],
+    topic: "multi-branch management",
     hero: {
-      title: "All your branches, one login",
+      title: "Multi-branch gym management software with one login",
       lead: "Switch branches in one tap, keep staff to the branch they work at, and see every branch's numbers for today on one screen.",
     },
     problem:
@@ -436,11 +419,6 @@ export const features: Feature[] = [
         a: "Each branch can have its own GSTIN and invoice series. If they are separate businesses, talk to us about the right setup.",
       },
     ],
-    meta: {
-      title: "Multi-branch gym management software",
-      description:
-        "Run 2 to 10 gym branches from one login: per-branch staff permissions, invoice series, GSTIN and a side-by-side comparison.",
-    },
   },
   {
     slug: "leads",
@@ -456,8 +434,9 @@ export const features: Feature[] = [
       "Book a trial and see who turned up",
       "A follow-up list for today, so nobody is forgotten",
     ],
+    topic: "the gym CRM",
     hero: {
-      title: "No walk-in forgotten",
+      title: "Gym CRM software, so no walk-in is forgotten",
       lead: "Log every enquiry from the desk, Instagram or a phone call, book a trial, and see who still needs a call back today.",
     },
     problem:
@@ -503,11 +482,6 @@ export const features: Feature[] = [
         a: "See the pricing page for what each plan includes.",
       },
     ],
-    meta: {
-      title: "Lead and enquiry management for gyms",
-      description:
-        "Log walk-ins and enquiries, book trials and follow up until they join. See which sources bring in new members.",
-    },
   },
   {
     slug: "whatsapp",
@@ -523,8 +497,9 @@ export const features: Feature[] = [
       "Sent from your own WhatsApp Business number",
       "Each message carries a payment link for that member",
     ],
+    topic: "WhatsApp automation",
     hero: {
-      title: "Renewal reminders that go out on time",
+      title: "Gym WhatsApp automation that sends reminders on time",
       lead: "Reminders before a membership ends, with a payment link, sent from your own WhatsApp Business number through the official WhatsApp Business Platform.",
     },
     problem:
@@ -570,11 +545,6 @@ export const features: Feature[] = [
         a: "You need a number registered on the WhatsApp Business Platform. We help you connect it during setup.",
       },
     ],
-    meta: {
-      title: "WhatsApp renewal reminders for gyms",
-      description:
-        "Renewal and dues reminders with payment links, sent from your own WhatsApp Business number through the official API.",
-    },
   },
   {
     slug: "retention",
@@ -590,8 +560,9 @@ export const features: Feature[] = [
       "Dues sorted by how long they've been pending",
       "Notes on every call, so nobody is asked twice",
     ],
+    topic: "member retention",
     hero: {
-      title: "Catch members before they quit",
+      title: "Gym member retention that starts before they quit",
       lead: "See who has stopped coming, who owes money and whose plan ends soon, in one list your desk works through every day.",
     },
     problem:
@@ -629,11 +600,6 @@ export const features: Feature[] = [
         a: "Yes. Every call note sits on the member's page, so the next person to call knows what was promised.",
       },
     ],
-    meta: {
-      title: "Member retention and dues recovery for gyms",
-      description:
-        "A daily list of members who stopped coming or owe money, with call notes and payment links to recover dues.",
-    },
   },
   {
     slug: "workouts",
@@ -649,8 +615,9 @@ export const features: Feature[] = [
       "Diet charts in the member's app, not on paper",
       "Weight and measurements tracked over time",
     ],
+    topic: "workout planning",
     hero: {
-      title: "Plans members can follow from their phone",
+      title: "Workout plans and diet charts members follow on their phone",
       lead: "Trainers build a workout plan or diet chart once and assign it. Members see today's workout in their app and log their progress.",
     },
     problem:
@@ -687,11 +654,6 @@ export const features: Feature[] = [
         a: "Yes. Save any plan as a template and assign it to other members, then adjust it for each one.",
       },
     ],
-    meta: {
-      title: "Workout plans and diet charts for gyms",
-      description:
-        "Workout plans, diet charts and progress tracking in the member's app, built and assigned by your trainers.",
-    },
   },
   {
     slug: "reports",
@@ -707,8 +669,9 @@ export const features: Feature[] = [
       "Renewals due this week, with their value",
       "One branch or all branches together",
     ],
+    topic: "gym reporting",
     hero: {
-      title: "Today's numbers before you leave the gym",
+      title: "Gym reports and today's numbers before you leave",
       lead: "Collected, outstanding, check-ins and renewals due, on one screen, for one branch or all of them.",
     },
     problem:
@@ -747,11 +710,6 @@ export const features: Feature[] = [
         a: "Yes. The dashboard works in your phone's browser.",
       },
     ],
-    meta: {
-      title: "Gym reports and owner dashboard",
-      description:
-        "See today's collection, dues, check-ins and upcoming renewals for one branch or all of them. Export to Excel for your CA.",
-    },
   },
   {
     slug: "copilot",
@@ -767,8 +725,9 @@ export const features: Feature[] = [
       "Answers come from your own Zemmer data",
       "Every answer links to the list behind it",
     ],
+    topic: "the AI copilot",
     hero: {
-      title: "Ask your gym a question",
+      title: "An AI copilot that answers questions about your gym",
       lead: "Type 'Who hasn't paid this month?' or 'Which batch is emptiest?' and get the answer from your own data, with the list to act on.",
     },
     problem:
@@ -805,11 +764,6 @@ export const features: Feature[] = [
         a: "It follows the same permissions as your staff logins, and only reads your own gym's data.",
       },
     ],
-    meta: {
-      title: "AI copilot for gym owners",
-      description:
-        "Ask questions about your gym in plain words and get answers, with the lists behind them, from your own Zemmer data.",
-    },
   },
 ];
 

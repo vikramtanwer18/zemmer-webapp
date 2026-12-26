@@ -8,7 +8,8 @@ import { Container } from "@/components/ui/layout";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import { formatDate, getEntry, listEntries, type Entry } from "@/lib/content/mdx";
-import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { blogPosts } from "@/content/blog";
 
 type Props = { params: Promise<{ slug: string }> };

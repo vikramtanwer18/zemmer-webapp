@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { TextLink } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Container, Section } from "@/components/ui/layout";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Security and data protection",
-  description:
-    "How Zemmer protects your gym's data: separate data per gym, encrypted connections, Razorpay payments, the official WhatsApp API and DPDP Act consent.",
-  path: "/security",
-});
+export const metadata: Metadata = routeMetadata("/security");
 
 /* Keep every statement here true of the product today; reword it before the product changes. */
 const sections: { title: string; body: React.ReactNode }[] = [
@@ -98,6 +95,13 @@ const sections: { title: string; body: React.ReactNode }[] = [
 export default function SecurityPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Security", path: "/security" },
+        ])}
+      />
+
       <section className="py-12 md:py-16 lg:py-24">
         <Container>
           <h1 className="max-w-[18ch] font-display text-h1 font-extrabold">How we look after your gym&apos;s data</h1>

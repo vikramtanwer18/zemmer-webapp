@@ -3,6 +3,14 @@ import type { FaqItem } from "./types";
 /** Home page FAQ (plan §4.1, section 11). Trial length is not repeated here: it comes from the API. */
 export const homeFaq: FaqItem[] = [
   {
+    q: "How do I choose the best gym management software in India?",
+    a: "Start with the jobs your desk does every day. Check that it makes GST invoices, takes UPI, tracks attendance and dues, sends reminders from your own WhatsApp Business number and works on the phones you have. Then try it with your own members before you pay. Zemmer does all of these, though some are only on the bigger plans; the pricing page lists what each one includes.",
+  },
+  {
+    q: "What does the AI in Zemmer do?",
+    a: "The AI business copilot answers questions about your gym, such as 'Who hasn't paid this month?', from your own Zemmer data and shows the list behind the answer. It isn't part of every plan, so check the pricing page.",
+  },
+  {
     q: "Do I need to install anything?",
     a: "No. Zemmer runs in the browser on any phone, tablet or computer. Log in from the front desk, your phone at home, or a laptop at another branch.",
   },
