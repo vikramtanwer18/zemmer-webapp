@@ -2,10 +2,11 @@ import "server-only";
 import { z } from "zod";
 import { DOMAIN } from "@/lib/env";
 import { isProductionDeploy, serverEnv } from "@/lib/env.server";
+import { sendToPlatform, visitorContext } from "@/lib/platform/ingest";
 import { describeInterest, ownerNotification, visitorGreeting, wantsGreeting, type EmailContent } from "./emails";
 import { leadPayloadSchema, type LeadPayload } from "./schema";
 
-export type SubmitResult = { ok: true; via: "api" | "email" | "console" } | { ok: false; reason: string };
+export type SubmitResult = { ok: true; via: "platform" | "api" | "email" | "console" } | { ok: false; reason: string };
 
 const TIMEOUT_MS = 8000;
 
@@ -116,6 +117,7 @@ async function sendEmail(
 
 /**
  * The one place leads leave the site.
+ * 0. Store it in the Zemmer platform console (Website leads) when WEBSITE_INGEST_URL/KEY are set.
  * 1. Deliver the lead: LEAD_MODE=api posts it to the platform (falls back to email);
  *    LEAD_MODE=email emails it to LEAD_INBOX through Resend.
  * 2. Tell the team: LEAD_INBOX gets every lead by email, in both modes.
@@ -132,10 +134,18 @@ export async function submitLead(input: LeadPayload): Promise<SubmitResult> {
   let delivered: SubmitResult | undefined;
   const failures: string[] = [];
 
+  const stored = await sendToPlatform(
+    "leads",
+    { ...lead, visitor: await visitorContext() },
+    `web-${crypto.randomUUID()}`,
+  );
+  if (stored?.ok) delivered = { ok: true, via: "platform" };
+  else if (stored) failures.push(stored.reason);
+
   if (env.LEAD_MODE === "api") {
     if (env.PLATFORM_API_URL && env.LEAD_API_KEY) {
       const result = await sendToApi(lead, env.PLATFORM_API_URL, env.LEAD_API_KEY);
-      if (result.ok) delivered = result;
+      if (result.ok) delivered ??= result;
       else failures.push(result.reason);
     } else {
       failures.push("PLATFORM_API_URL or LEAD_API_KEY is not set");

@@ -40,7 +40,7 @@ export const features: Feature[] = [
       "Member profiles with plan, start and end dates, dues and visit history. Freeze, transfer or upgrade a membership without redoing the maths.",
     explorerFacts: [
       "Freeze a membership and the end date moves on its own",
-      "Import your Excel sheet with a preview before anything is saved",
+      "Import member profiles from CSV with a preview before anything is saved",
       "See everyone expiring in the next 7, 15 or 30 days",
     ],
     topic: "gym membership management",
@@ -57,7 +57,7 @@ export const features: Feature[] = [
       },
       {
         title: "Add or import members",
-        body: "Type in a new member at the desk, or upload your Excel sheet, match the columns and check the preview.",
+        body: "Type in a new member at the desk, or save the member sheet as CSV and check the import preview.",
       },
       {
         title: "Change a membership",
@@ -73,7 +73,7 @@ export const features: Feature[] = [
       "Transfer a membership to another person, with a note of who approved it.",
       "Upgrade mid-way and the unused value of the old plan is credited to the new one.",
       "Sell add-ons such as PT sessions or a locker on the same bill.",
-      "Import members from Excel or CSV with column matching and a preview first.",
+      "Import member profiles from CSV using the supported fields and a preview first.",
       "Search by name, mobile number or member ID from the front desk.",
       "Each member's page shows plan history, payments, dues and check-ins.",
       "Every member gets a pass in the member app, linked to their mobile number.",
@@ -82,7 +82,7 @@ export const features: Feature[] = [
     faq: [
       {
         q: "Can I import my existing members from Excel?",
-        a: "Yes. Upload an .xlsx or .csv file, match your columns to Zemmer's fields, check the preview and import. Members keep their current end dates and dues.",
+        a: "Yes. Export your Excel sheet as CSV, use the supported fields and check the preview. Reconcile membership end dates and dues separately.",
       },
       {
         q: "Can one member have two memberships?",

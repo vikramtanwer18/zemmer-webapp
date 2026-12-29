@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PostList, type PostSummary } from "@/components/content/post-list";
 import { CtaBand } from "@/components/ui/cta-band";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/layout";
 import { blogTags, formatDate, listEntries } from "@/lib/content/mdx";
 import { routeMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await listEntries("blog");
@@ -19,19 +21,27 @@ export default async function BlogIndexPage() {
   // Hidden until there is content to publish (content/site.ts → sections).
   if (!site.sections.blog) notFound();
   const posts = await listEntries("blog");
-  const summaries: PostSummary[] = posts.map((p) => ({
-    slug: p.slug,
-    title: p.frontmatter.title,
-    description: p.frontmatter.description,
-    date: p.frontmatter.date,
-    dateLabel: formatDate(p.frontmatter.date),
-    readingMinutes: p.readingMinutes,
-    tags: p.frontmatter.tags,
-    draft: p.frontmatter.draft,
-  }));
+  const summaries: PostSummary[] = posts
+    .filter((p) => !p.frontmatter.draft)
+    .map((p) => ({
+      slug: p.slug,
+      title: p.frontmatter.title,
+      description: p.frontmatter.description,
+      date: p.frontmatter.date,
+      dateLabel: formatDate(p.frontmatter.date),
+      readingMinutes: p.readingMinutes,
+      tags: p.frontmatter.tags,
+      draft: p.frontmatter.draft,
+    }));
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <Section space="tight">
         <h1 className="max-w-[16ch] font-display text-h1 font-extrabold">Guides for gym owners</h1>
         <p className="mt-5 max-w-[60ch] text-lead text-graphite">

@@ -49,7 +49,7 @@ export const site = {
 
   /** Sections that stay hidden (no menu links, no sitemap, pages return 404) until there's content. */
   sections: {
-    blog: false,
+    blog: true,
     changelog: false,
   },
 

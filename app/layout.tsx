@@ -3,6 +3,8 @@ import { Big_Shoulders, Instrument_Sans } from "next/font/google";
 import Script from "next/script";
 import { SiteScripts } from "@/components/layout/site-scripts";
 import { themeInitScript } from "@/components/layout/theme-script";
+import { LocationPrompt } from "@/components/layout/location-prompt";
+import { VisitBeacon } from "@/components/layout/visit-beacon";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import { ANALYTICS_PROVIDER, PLAUSIBLE_DOMAIN, SITE_URL } from "@/lib/env";
@@ -29,7 +31,8 @@ const text = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Zemmer: gym management software for India", template: "%s" },
+  title: { default: "Gym Management Software in India | Zemmer", template: "%s" },
+  verification: { google: "Dj_gOFJRX36SXeqsvWfN0qYDM1sGTVLBOlqiicJHJIo" },
   description: site.description,
   applicationName: site.name,
   formatDetection: { telephone: false },
@@ -57,6 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <SiteScripts />
+        <VisitBeacon />
+        <LocationPrompt />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {ANALYTICS_PROVIDER === "vercel" ? (
           <>

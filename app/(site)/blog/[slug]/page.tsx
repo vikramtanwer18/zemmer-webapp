@@ -15,7 +15,7 @@ import { blogPosts } from "@/content/blog";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  const posts = await listEntries("blog");
+  const posts = (await listEntries("blog")).filter((p) => !p.frontmatter.draft);
   // Cache Components needs at least one path; with no posts, one path that always 404s.
   return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "no-posts" }];
 }
@@ -47,12 +47,12 @@ export default async function BlogPostPage({ params }: Props) {
   if (!site.sections.blog) notFound();
   const { slug } = await params;
   const post = await getEntry("blog", slug);
-  if (!post) notFound();
+  if (!post || post.frontmatter.draft) notFound();
 
   const load = blogPosts[slug];
   if (!load) notFound();
   const { default: Body } = await load();
-  const all = await listEntries("blog");
+  const all = (await listEntries("blog")).filter((p) => !p.frontmatter.draft);
   const related = relatedPosts(all, post);
   const fm = post.frontmatter;
   const showToc = post.headings.length >= 4;

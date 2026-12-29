@@ -492,3 +492,45 @@ Open questions for Zemmer:
 - The platform's sign-up page ignores `plan` and UTM parameters; every trial starts on Starter. Attribution reaches the platform only through the lead API.
 - The monorepo's own status notes say WhatsApp and the AI copilot have only been tested against fake providers, and online payments aren't accepted yet. The site now presents them as live, as requested.
 - Home page budgets: Lighthouse 95 and 120 KB of JS can't both be met on Next 16 as set up (the framework alone is ≈ 135 KB gzip). Measure on the Vercel preview.
+
+Session 2026-12-25: leads and visits go to the Zemmer platform console (requested by Zemmer)
+
+- **Leads stored in the platform**: every demo, contact and notify-me lead is also sent server-to-server to `POST {WEBSITE_INGEST_URL}/leads` (platform console → Website leads), with where the visitor was (host geo headers) and their device. The email to `LEAD_INBOX` and the visitor confirmation are unchanged; the console store runs first and counts as delivered. `lib/platform/ingest.ts`, `lib/leads/submit.ts`.
+- **Visitor analytics**: `components/layout/visit-beacon.tsx` (in the root layout) posts one page view per page, including client navigation, to the same-origin `/api/visit` (`app/api/visit/route.ts`), which answers 204 at once and forwards with `after()` to `{WEBSITE_INGEST_URL}/visits`. Cookieless, nothing stored in the browser, no consent banner needed; the platform stores no IP (daily-rotating visitor hash). Country/region/city come from `x-vercel-ip-*` (Vercel) or `cf-ip*` (Cloudflare); on hosts without geo headers location shows "Unknown".
+- **Settings**: `WEBSITE_INGEST_URL` (prod `https://admin.zemmer.in/api/public/v1/website`, local `http://localhost:3001/api/public/v1/website`) and `WEBSITE_INGEST_KEY` (same value as in the platform's `.env`). Both empty = off. Every call has a 6 s timeout and never breaks a page or a form.
+- Evidence: `pnpm typecheck`, `pnpm lint` (incl. copy check), `pnpm format:check`, `pnpm build` (new `ƒ /api/visit`). `pnpm test`: `plans-derive.test.ts > finds the lowest monthly price` fails, and fails the same way without these changes (snapshot price), so not caused here. Live run against the local platform: phone visitor home → pricing and a laptop demo request arrived in the console with UTM, device, OS and browser.
+
+Session 2026-12-26: leads/visits not reaching the console — fixed
+
+- Cause 1: `WEBSITE_INGEST_KEY` on the website (new 64-character key) differed from the platform's (still the dev placeholder), so the platform answered 401. Fixed by setting the same key in the platform `.env`.
+- Cause 2: `serverEnv()` parsed settings once per server process, so a running `next dev` kept the values from before `.env.local` was edited. It now re-parses whenever a value changes (`lib/env.server.ts`).
+- Note when testing: headless browsers are counted as bots and skipped on purpose; test with a normal browser.
+- Evidence: `tsc --noEmit`, eslint clean; visits from the site (`/`, `/pricing`, `/security`, `/why-zemmer`) stored in `platform.website_visit` with device, OS, browser and UTM.
+
+Session 2026-12-26 (later): visitor location with permission (requested by Zemmer)
+
+- `components/layout/location-prompt.tsx` (root layout): "Share your location?" card 3 s after load; the browser's permission dialog opens only after "Allow location". Choice kept in localStorage (no cookie): "No thanks" not asked again for 30 days; once allowed, the position is sent at most once a day while the browser still grants it. `app/api/location/route.ts` forwards the position with the visitor's IP to the platform (`{WEBSITE_INGEST_URL}/locations`) after the response.
+- `next.config.ts`: `Permissions-Policy` now `geolocation=(self)` (was `geolocation=()`, which blocked location everywhere). Camera and microphone stay off.
+- Privacy policy must mention that visitors who allow it share their approximate location and IP address (owner to update `/legal/privacy`).
+- Evidence: `pnpm typecheck`, `pnpm lint` (copy check passed, 84 files); live run with a test position: card → Allow → stored in the console as Ramganj, Jaipur, Rajasthan, PIN 302001 with IP.
+
+
+Session 2026-12-29: Search Console and SEO improvements (requested by Zemmer)
+
+- Added the original Google verification file under `public/` (SHA-256 matches downloaded file) and the Google verification metadata in the root layout. The homepage now uses “Gym Management Software in India | Zemmer”, a search-relevant H1 and description, and linked WebSite/Organization JSON-LD. Page titles match their Open Graph and Twitter titles; duplicate chain/product titles differentiated.
+- Added a path- and query-preserving 308 redirect from the www host to the apex, a Jaipur solution landing page, six practical guides and the public blog index. Draft posts are not displayed, generated or included in the sitemap. Corrected CSV profile import claims after checking the current product importer. The generated sitemap contains 37 indexable URLs, including the Jaipur page, blog index and all six guides.
+- Evidence: `pnpm typecheck` and `pnpm lint` passed, production `pnpm build` passed (68 generated pages), and SEO/link regression run passed (7 passed, 3 intentionally skipped). Verified local HTML file, meta tag, H1/title, sitemap, unique titles, canonical URLs, JSON-LD, internal links, 308 redirect including query string and desktop/mobile viewport fit. The known pre-existing pricing snapshot unit test remains stale (expects 149900 paise, actual snapshot 49900): 47/48 unit tests pass, not changed here. Visit ingestion showed local platform timeouts/500 during the test run; SEO tests were unaffected and ingestion is not changed by this task.
+- Live check before deployment: apex and www both return HTTPS 200 via nginx; Google verification file returns 404. No deployment, git commit, DNS changes or Search Console verification performed. Deployment and Google verification/indexing steps documented in `docs/SEO_LAUNCH.md`. Existing unrelated changes retained.
+
+Follow-up 2026-12-29: Pan-India scope clarification
+
+- Vikram requested that the Jaipur-specific landing page be removed because Zemmer serves all of India, not a single city. Removed its solution entry, navigation, sitemap entry, launch checklist references and positive route tests. The six national blog guides, all original solution pages and Google verification remain unchanged.
+- Fresh production build passed (67 generated pages); sitemap now has 36 URLs, no Jaipur-specific URL. SEO regression suite: 8 passed, 2 skipped (desktop/mobile). The removed route renders the not-found screen with a noindex directive; Next.js may return a streamed 200 for a cold dynamic missing route, as documented, or 404 before streaming starts. Neither case serves the removed content. Homepage navigation has no link to it.
+- No deployment or unrelated changes.
+
+Session 2026-12-29 (merge): keyword targeting and Search Console work combined, malicious code removed
+
+- Commit `6b65a1d` carried an obfuscated script in `init` and `eslint.config.mjs`, ran it through `node init` in the `dev`, `build` and `start` scripts, and dropped `.env*` from `.gitignore`. The commit was rebuilt without those four changes (`a59a3ba`) and `main` and `SEO` were force-pushed.
+- Where the two SEO changes overlapped, the version in `content/seo.ts` and `lib/seo/json-ld.ts` was kept, including the home title and h1. This replaces the home title and h1 noted in the 29 Dec entry above.
+- `/blog` now has breadcrumb data, and the six guides have descriptions of 140 to 155 characters.
+- Evidence: lint, types, build, 102 unit tests and 95 Playwright tests pass (11 skipped by viewport).

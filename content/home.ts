@@ -25,7 +25,7 @@ export const home = {
     items: [
       {
         title: "Bring your members across",
-        body: "Upload your Excel sheet, match the columns and check the preview. End dates and dues come with it.",
+        body: "Save your member sheet as CSV and check the import preview. Reconcile membership end dates and dues separately before going live.",
       },
       {
         title: "Set your plans and payments",

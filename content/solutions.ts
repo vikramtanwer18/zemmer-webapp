@@ -59,7 +59,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Can I move my members from the register?",
-        a: "Yes. Type them in, or put them in an Excel sheet first and import it with a preview before saving.",
+        a: "Yes. Enter members individually or save your sheet as CSV and preview the import. Reconcile plan dates and dues separately.",
       },
       {
         q: "What if my gym grows to a second branch?",

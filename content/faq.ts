@@ -16,7 +16,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Can I import my members from Excel?",
-    a: "Yes. Upload your Excel or CSV sheet, match the columns to Zemmer's fields and check the preview before anything is saved. Members keep their current end dates and dues.",
+    a: "Yes. Save your sheet as CSV, use the supported member fields and check the preview before importing. Membership end dates and dues need separate reconciliation.",
   },
   {
     q: "How do GST invoices work?",

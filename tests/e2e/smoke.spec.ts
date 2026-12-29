@@ -11,6 +11,10 @@ const routes = [
   "/member-app",
   "/solutions/independent-gyms",
   "/solutions/multi-branch",
+  "/solutions/studios",
+  "/blog",
+  "/blog/gym-management-software-guide",
+  "/blog/gym-member-renewals",
   "/why-zemmer",
   "/demo",
   "/contact",
@@ -27,7 +31,7 @@ const routes = [
 const axeRoutes = ["/", "/product/members", "/demo", "/contact", "/legal/privacy"];
 
 /** Hidden until there is content (content/site.ts → sections). */
-const hiddenRoutes = ["/blog", "/blog/gst-on-gym-memberships", "/changelog"];
+const hiddenRoutes = ["/changelog"];
 
 async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -141,6 +145,14 @@ test("hidden sections return 404", async ({ page }) => {
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(404);
   }
+});
+
+test("an unknown blog post shows the not-found page and stays out of search", async ({ page }) => {
+  const response = await page.goto("/blog/not-a-real-post");
+  // Next.js may start streaming an unknown dynamic path before it finds out, so 200 is possible.
+  expect([200, 404]).toContain(response?.status());
+  await expect(page.getByRole("heading", { name: "This page skipped leg day." })).toBeVisible();
+  await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
 });
 
 test("no page says coming soon or beta for a Zemmer module", async ({ page }) => {

@@ -113,7 +113,7 @@ test("filtered URLs point their canonical at the clean page", async ({ page }) =
 
 test("hidden and missing pages stay out of search", async ({ request }) => {
   const listed = (await sitemapUrls(request)).map((u) => u.pathname);
-  for (const path of ["/blog", "/changelog", "/customers", "/founding-gyms", "/no-such-page"]) {
+  for (const path of ["/changelog", "/customers", "/founding-gyms", "/no-such-page"]) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(404);
     expect(await response.text(), path).toMatch(/<meta name="robots" content="noindex/);
