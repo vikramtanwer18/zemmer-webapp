@@ -38,7 +38,7 @@ describe("billing periods", () => {
   });
 
   it("uses the platform's savings", () => {
-    expect(maxSavingPercent(data.plans, "YEARLY")).toBe(20);
+    expect(maxSavingPercent(data.plans, "YEARLY")).toBe(17);
     expect(maxSavingPercent(data.plans, "HALF_YEARLY")).toBe(10);
     expect(maxSavingPercent(data.plans, "MONTHLY")).toBe(0);
   });
@@ -105,21 +105,23 @@ describe("features", () => {
     expect(second.basedOn).toBe("Starter");
     const keys = second.items.map((i) => i.key);
     expect(keys).toContain("crm.enabled");
+    expect(keys).toContain("ai.copilot");
     expect(keys).not.toContain("classes.enabled");
     expect(keys.length).toBeLessThanOrEqual(6);
 
     const third = planHighlights(data.plans, 2).items.map((i) => i.key);
-    expect(third).toContain("ai.copilot");
-    expect(third).not.toContain("pos.enabled");
+    // Pro adds only bigger limits over Growth (shown in its limits list) and coming-soon modules,
+    // which are never highlighted as included.
+    expect(third).toEqual([]);
   });
 });
 
 describe("limit lines", () => {
   it("reads naturally", () => {
-    expect(limitText(featureOf(starter, "members.max")!)).toBe("300 active members");
+    expect(limitText(featureOf(starter, "members.max")!)).toBe("150 active members");
     expect(limitText(featureOf(starter, "branches.max")!)).toBe("1 branch");
-    expect(limitText(featureOf(pro, "branches.max")!)).toBe("Unlimited branches");
-    expect(limitText(featureOf(growth, "whatsapp.monthly_messages")!)).toBe("5,000 WhatsApp messages per month");
+    expect(limitText(featureOf(pro, "branches.max")!)).toBe("10 branches");
+    expect(limitText(featureOf(growth, "whatsapp.monthly_messages")!)).toBe("2,000 WhatsApp messages per month");
   });
 
   it("keeps brand and acronym capitals", () => {

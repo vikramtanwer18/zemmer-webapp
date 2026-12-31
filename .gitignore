@@ -45,3 +45,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Business documents, decks, videos and archives never go to GitHub (keep them in Drive)
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.m4v
+*.zip
+*.rar
+*.7z
+*.psd
+.playwright-mcp/

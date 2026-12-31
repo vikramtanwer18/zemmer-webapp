@@ -3,7 +3,7 @@
     {
       "code": "starter",
       "name": "Starter",
-      "description": "One branch, the essentials.",
+      "description": "Everything you need to run your gym digitally.",
       "currency": "INR",
       "prices": [
         {
@@ -18,20 +18,20 @@
         {
           "cycle": "HALF_YEARLY",
           "months": 6,
-          "amountMinor": 269460,
-          "display": "₹2,694.60",
-          "monthlyEquivalentMinor": 44910,
-          "monthlyEquivalentDisplay": "₹449.10",
+          "amountMinor": 269400,
+          "display": "₹2,694.00",
+          "monthlyEquivalentMinor": 44900,
+          "monthlyEquivalentDisplay": "₹449.00",
           "savingsPercent": 10
         },
         {
           "cycle": "YEARLY",
           "months": 12,
-          "amountMinor": 479040,
-          "display": "₹4,790.40",
-          "monthlyEquivalentMinor": 39920,
-          "monthlyEquivalentDisplay": "₹399.20",
-          "savingsPercent": 20
+          "amountMinor": 499900,
+          "display": "₹4,999.00",
+          "monthlyEquivalentMinor": 41658,
+          "monthlyEquivalentDisplay": "₹416.58",
+          "savingsPercent": 17
         }
       ],
       "features": [
@@ -103,8 +103,8 @@
           "label": "Expense tracking",
           "module": "finance",
           "type": "BOOLEAN",
-          "value": true,
-          "display": "Coming soon",
+          "value": false,
+          "display": "Not included",
           "status": "coming_soon"
         },
         {
@@ -130,8 +130,8 @@
           "label": "Active members",
           "module": "members",
           "type": "QUOTA",
-          "value": 300,
-          "display": "300",
+          "value": 150,
+          "display": "150",
           "status": "available"
         },
         {
@@ -193,8 +193,8 @@
           "label": "Active staff accounts (members excluded)",
           "module": "staff",
           "type": "QUOTA",
-          "value": 5,
-          "display": "5",
+          "value": 2,
+          "display": "2",
           "status": "available"
         },
         {
@@ -211,7 +211,7 @@
     {
       "code": "growth",
       "name": "Growth",
-      "description": "Up to three branches, CRM and WhatsApp.",
+      "description": "Grow your gym with AI-powered insights, intelligent automation and a powerful CRM.",
       "currency": "INR",
       "prices": [
         {
@@ -226,20 +226,20 @@
         {
           "cycle": "HALF_YEARLY",
           "months": 6,
-          "amountMinor": 431460,
-          "display": "₹4,314.60",
-          "monthlyEquivalentMinor": 71910,
-          "monthlyEquivalentDisplay": "₹719.10",
+          "amountMinor": 431400,
+          "display": "₹4,314.00",
+          "monthlyEquivalentMinor": 71900,
+          "monthlyEquivalentDisplay": "₹719.00",
           "savingsPercent": 10
         },
         {
           "cycle": "YEARLY",
           "months": 12,
-          "amountMinor": 767040,
-          "display": "₹7,670.40",
-          "monthlyEquivalentMinor": 63920,
-          "monthlyEquivalentDisplay": "₹639.20",
-          "savingsPercent": 20
+          "amountMinor": 799900,
+          "display": "₹7,999.00",
+          "monthlyEquivalentMinor": 66658,
+          "monthlyEquivalentDisplay": "₹666.58",
+          "savingsPercent": 17
         }
       ],
       "features": [
@@ -248,8 +248,8 @@
           "label": "AI business copilot",
           "module": "ai",
           "type": "BOOLEAN",
-          "value": false,
-          "display": "Not included",
+          "value": true,
+          "display": "Included",
           "status": "available"
         },
         {
@@ -257,8 +257,8 @@
           "label": "AI copilot questions per month",
           "module": "ai",
           "type": "QUOTA",
-          "value": 0,
-          "display": "0",
+          "value": 50,
+          "display": "50",
           "status": "available"
         },
         {
@@ -275,8 +275,216 @@
           "label": "Branches",
           "module": "branches",
           "type": "QUOTA",
-          "value": 3,
-          "display": "3",
+          "value": 1,
+          "display": "1",
+          "status": "available"
+        },
+        {
+          "key": "classes.enabled",
+          "label": "Classes and bookings",
+          "module": "classes",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "crm.enabled",
+          "label": "Leads and CRM",
+          "module": "crm",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "rewards.enabled",
+          "label": "Streaks, rewards and referrals",
+          "module": "engagement",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "expenses.enabled",
+          "label": "Expense tracking",
+          "module": "finance",
+          "type": "BOOLEAN",
+          "value": false,
+          "display": "Not included",
+          "status": "coming_soon"
+        },
+        {
+          "key": "nutrition.enabled",
+          "label": "Nutrition tracking",
+          "module": "fitness",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "workouts.enabled",
+          "label": "Workout programs",
+          "module": "fitness",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "members.max",
+          "label": "Active members",
+          "module": "members",
+          "type": "QUOTA",
+          "value": 500,
+          "display": "500",
+          "status": "available"
+        },
+        {
+          "key": "whatsapp.enabled",
+          "label": "WhatsApp messaging",
+          "module": "messaging",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "whatsapp.monthly_messages",
+          "label": "WhatsApp messages per month",
+          "module": "messaging",
+          "type": "QUOTA",
+          "value": 2000,
+          "display": "2,000",
+          "status": "available"
+        },
+        {
+          "key": "online_payments.enabled",
+          "label": "Online payments (Razorpay)",
+          "module": "payments",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "inventory.enabled",
+          "label": "Inventory",
+          "module": "pos",
+          "type": "BOOLEAN",
+          "value": false,
+          "display": "Not included",
+          "status": "coming_soon"
+        },
+        {
+          "key": "pos.enabled",
+          "label": "Point of sale",
+          "module": "pos",
+          "type": "BOOLEAN",
+          "value": false,
+          "display": "Not included",
+          "status": "coming_soon"
+        },
+        {
+          "key": "reports.advanced",
+          "label": "Advanced reports and exports",
+          "module": "reports",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "staff.max",
+          "label": "Active staff accounts (members excluded)",
+          "module": "staff",
+          "type": "QUOTA",
+          "value": 5,
+          "display": "5",
+          "status": "available"
+        },
+        {
+          "key": "pt.enabled",
+          "label": "Personal training packages",
+          "module": "trainers",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "pro",
+      "name": "Pro",
+      "description": "Manage multiple branches, unlimited members and your entire fitness business from one powerful platform.",
+      "currency": "INR",
+      "prices": [
+        {
+          "cycle": "MONTHLY",
+          "months": 1,
+          "amountMinor": 149900,
+          "display": "₹1,499.00",
+          "monthlyEquivalentMinor": 149900,
+          "monthlyEquivalentDisplay": "₹1,499.00",
+          "savingsPercent": 0
+        },
+        {
+          "cycle": "HALF_YEARLY",
+          "months": 6,
+          "amountMinor": 809400,
+          "display": "₹8,094.00",
+          "monthlyEquivalentMinor": 134900,
+          "monthlyEquivalentDisplay": "₹1,349.00",
+          "savingsPercent": 10
+        },
+        {
+          "cycle": "YEARLY",
+          "months": 12,
+          "amountMinor": 1499900,
+          "display": "₹14,999.00",
+          "monthlyEquivalentMinor": 124992,
+          "monthlyEquivalentDisplay": "₹1,249.92",
+          "savingsPercent": 17
+        }
+      ],
+      "features": [
+        {
+          "key": "ai.copilot",
+          "label": "AI business copilot",
+          "module": "ai",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "ai.monthly_queries",
+          "label": "AI copilot questions per month",
+          "module": "ai",
+          "type": "QUOTA",
+          "value": 300,
+          "display": "300",
+          "status": "available"
+        },
+        {
+          "key": "automation.enabled",
+          "label": "Automation engine",
+          "module": "automation",
+          "type": "BOOLEAN",
+          "value": true,
+          "display": "Included",
+          "status": "available"
+        },
+        {
+          "key": "branches.max",
+          "label": "Branches",
+          "module": "branches",
+          "type": "QUOTA",
+          "value": 10,
+          "display": "10",
           "status": "available"
         },
         {
@@ -320,8 +528,8 @@
           "label": "Nutrition tracking",
           "module": "fitness",
           "type": "BOOLEAN",
-          "value": false,
-          "display": "Not included",
+          "value": true,
+          "display": "Included",
           "status": "available"
         },
         {
@@ -338,8 +546,8 @@
           "label": "Active members",
           "module": "members",
           "type": "QUOTA",
-          "value": 2000,
-          "display": "2,000",
+          "value": null,
+          "display": "Unlimited",
           "status": "available"
         },
         {
@@ -358,214 +566,6 @@
           "type": "QUOTA",
           "value": 5000,
           "display": "5,000",
-          "status": "available"
-        },
-        {
-          "key": "online_payments.enabled",
-          "label": "Online payments (Razorpay)",
-          "module": "payments",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "inventory.enabled",
-          "label": "Inventory",
-          "module": "pos",
-          "type": "BOOLEAN",
-          "value": false,
-          "display": "Not included",
-          "status": "coming_soon"
-        },
-        {
-          "key": "pos.enabled",
-          "label": "Point of sale",
-          "module": "pos",
-          "type": "BOOLEAN",
-          "value": false,
-          "display": "Not included",
-          "status": "coming_soon"
-        },
-        {
-          "key": "reports.advanced",
-          "label": "Advanced reports and exports",
-          "module": "reports",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "staff.max",
-          "label": "Active staff accounts (members excluded)",
-          "module": "staff",
-          "type": "QUOTA",
-          "value": 25,
-          "display": "25",
-          "status": "available"
-        },
-        {
-          "key": "pt.enabled",
-          "label": "Personal training packages",
-          "module": "trainers",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        }
-      ]
-    },
-    {
-      "code": "pro",
-      "name": "Pro",
-      "description": "Unlimited branches and every module.",
-      "currency": "INR",
-      "prices": [
-        {
-          "cycle": "MONTHLY",
-          "months": 1,
-          "amountMinor": 99900,
-          "display": "₹999.00",
-          "monthlyEquivalentMinor": 99900,
-          "monthlyEquivalentDisplay": "₹999.00",
-          "savingsPercent": 0
-        },
-        {
-          "cycle": "HALF_YEARLY",
-          "months": 6,
-          "amountMinor": 539460,
-          "display": "₹5,394.60",
-          "monthlyEquivalentMinor": 89910,
-          "monthlyEquivalentDisplay": "₹899.10",
-          "savingsPercent": 10
-        },
-        {
-          "cycle": "YEARLY",
-          "months": 12,
-          "amountMinor": 959040,
-          "display": "₹9,590.40",
-          "monthlyEquivalentMinor": 79920,
-          "monthlyEquivalentDisplay": "₹799.20",
-          "savingsPercent": 20
-        }
-      ],
-      "features": [
-        {
-          "key": "ai.copilot",
-          "label": "AI business copilot",
-          "module": "ai",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "ai.monthly_queries",
-          "label": "AI copilot questions per month",
-          "module": "ai",
-          "type": "QUOTA",
-          "value": 2000,
-          "display": "2,000",
-          "status": "available"
-        },
-        {
-          "key": "automation.enabled",
-          "label": "Automation engine",
-          "module": "automation",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "branches.max",
-          "label": "Branches",
-          "module": "branches",
-          "type": "QUOTA",
-          "value": null,
-          "display": "Unlimited",
-          "status": "available"
-        },
-        {
-          "key": "classes.enabled",
-          "label": "Classes and bookings",
-          "module": "classes",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "crm.enabled",
-          "label": "Leads and CRM",
-          "module": "crm",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "rewards.enabled",
-          "label": "Streaks, rewards and referrals",
-          "module": "engagement",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "expenses.enabled",
-          "label": "Expense tracking",
-          "module": "finance",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Coming soon",
-          "status": "coming_soon"
-        },
-        {
-          "key": "nutrition.enabled",
-          "label": "Nutrition tracking",
-          "module": "fitness",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "workouts.enabled",
-          "label": "Workout programs",
-          "module": "fitness",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "members.max",
-          "label": "Active members",
-          "module": "members",
-          "type": "QUOTA",
-          "value": null,
-          "display": "Unlimited",
-          "status": "available"
-        },
-        {
-          "key": "whatsapp.enabled",
-          "label": "WhatsApp messaging",
-          "module": "messaging",
-          "type": "BOOLEAN",
-          "value": true,
-          "display": "Included",
-          "status": "available"
-        },
-        {
-          "key": "whatsapp.monthly_messages",
-          "label": "WhatsApp messages per month",
-          "module": "messaging",
-          "type": "QUOTA",
-          "value": 20000,
-          "display": "20,000",
           "status": "available"
         },
         {
@@ -628,7 +628,7 @@
   "taxInclusive": true,
   "trial": {
     "days": 14,
-    "planCode": "starter"
+    "planCode": "growth"
   },
-  "generatedAt": "2026-11-29T05:58:48.258Z"
+  "generatedAt": "2026-12-31T07:47:46.323Z"
 }

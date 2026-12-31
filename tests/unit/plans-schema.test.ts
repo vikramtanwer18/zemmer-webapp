@@ -11,7 +11,7 @@ describe("plansResponseSchema", () => {
     if (parsed.success) {
       expect(parsed.data.plans.map((p) => p.code)).toEqual(["starter", "growth", "pro"]);
       expect(parsed.data.taxInclusive).toBe(true);
-      expect(parsed.data.trial).toEqual({ days: 14, planCode: "starter" });
+      expect(parsed.data.trial).toEqual({ days: 14, planCode: "growth" });
     }
   });
 

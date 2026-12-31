@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { buttonClass } from "@/components/ui/button";
+import { planExtras } from "@/content/plan-extras";
 import { cx } from "@/components/ui/cx";
 import { track } from "@/lib/analytics";
 import { signupUrl } from "@/lib/links";
@@ -291,6 +292,8 @@ export function PricingExplorer({ plans, taxNote }: PricingExplorerProps) {
         {plans.map((plan, index) => {
           const price = priceFor(plan, cycle) ?? plan.prices[0];
           const highlights = planHighlights(plans, index);
+          // API features first, then the card-only lines (support, abilities) from content/plan-extras.
+          const items = [...highlights.items, ...planExtras(plan.code)];
           const limits = planLimits(plan).filter(isIncluded);
           const recommended = hasRecommended && plan.code === RECOMMENDED_PLAN_CODE;
 
@@ -367,13 +370,13 @@ export function PricingExplorer({ plans, taxNote }: PricingExplorerProps) {
                 </ul>
               ) : null}
 
-              {highlights.items.length ? (
+              {items.length ? (
                 <div className="mt-4">
                   <p className="text-small font-semibold">
                     {highlights.basedOn ? `Everything in ${highlights.basedOn}, plus:` : "Includes:"}
                   </p>
                   <ul className="mt-3 grid gap-2.5 text-small">
-                    {highlights.items.map((item) => (
+                    {items.map((item) => (
                       <li key={item.key} className="flex gap-2">
                         <Check
                           aria-hidden="true"

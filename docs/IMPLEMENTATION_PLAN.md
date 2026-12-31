@@ -534,3 +534,11 @@ Session 2026-12-29 (merge): keyword targeting and Search Console work combined, 
 - Where the two SEO changes overlapped, the version in `content/seo.ts` and `lib/seo/json-ld.ts` was kept, including the home title and h1. This replaces the home title and h1 noted in the 29 Dec entry above.
 - `/blog` now has breadcrumb data, and the six guides have descriptions of 140 to 155 characters.
 - Evidence: lint, types, build, 102 unit tests and 95 Playwright tests pass (11 skipped by viewport).
+
+Session 2026-12-31: new SaaS pricing (requested by Zemmer)
+
+- The platform published new plan versions (Starter ₹499/₹4,999 a year, Growth ₹799/₹7,999, Pro ₹1,499/₹14,999; 6 months 10% off; trial on Growth). `content/plans.snapshot.json` regenerated with `pnpm plans:snapshot`; unit tests updated to the new values (yearly saving 17%, Starter 150 members, Growth 2,000 WhatsApp messages, Pro 10 branches, trial plan growth).
+- Pro adds only bigger limits over Growth, so its card shows its limits list and no "Everything in Growth, plus" list (test documents this).
+- Evidence: `pnpm exec vitest run` 102/102.
+- Pricing cards: card-only lines that aren't API features (owner's pricing document) in `content/plan-extras.ts`, shown after the API highlights: Starter membership freeze, CSV member import, standard support; Growth WhatsApp support (exports are already in the API line "Advanced reports and exports"); Pro multi-branch dashboard, branch comparison reports, priority support, dedicated setup assistance. Left out because the product doesn't do them yet: membership transfer and upgrade, PDF report exports, Excel member import. Test `tests/unit/plan-extras.test.ts` (extras cover exactly the sold plans, unique `extra.*` keys). Evidence: `pnpm typecheck`, `pnpm lint` (copy check, 92 files), `pnpm exec vitest run` 105/105; `/pricing` at 1400 px and 390 px, no horizontal overflow.
+- Note: local `.env.local` reads plans from the production platform, so the local site shows the old prices until the pricing migration is deployed there.
